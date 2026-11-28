@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Taoumi Digital — منيو رقمي بالصور والأثمنة، QR Code للمطاعم والمقاهي، ومواقع إلكترونية احترافية.">
+  <title>Taoumi Digital — منيو رقمي و QR Code ومواقع المطاعم</title>
+
+  <!-- Google Fonts: Cairo (Arabic) + DM Sans & Manrope (Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6.5.2 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE STYLES
+       ========================================================================== */
+    :root {
+      --ink: #111827;
+      --muted: #5f687a;
+      --navy: #0b1220;
+      --navy-2: #162238;
+      --blue: #636ef2;
+      --cyan: #18bba7;
+      --acc: #c43d1f;
+      --wa: #0f9d58;
+      --wa-dark: #0b7d45;
+      --sand: #f8f6f2;
+      --wash: #f5f7fc;
+      --line: #e5e8f0;
+      --surface: #ffffff;
+      --radius: 22px;
+      --shadow: 0 22px 60px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      font-family: 'Cairo', 'DM Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.7;
+      font-size: 16.5px;
+      overflow-x: hidden;
+    }
+
+    /* Switch typography gracefully when using French or English (LTR) */
+    html[dir="ltr"] body {
+      font-family: 'DM Sans', 'Cairo', system-ui, sans-serif;
+    }
+
+    html[dir="ltr"] h1,
+    html[dir="ltr"] h2,
+    html[dir="ltr"] h3,
+    html[dir="ltr"] .brand {
+      font-family: 'Manrope', 'DM Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1140px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Ambient Background Glows */
+    .page-glow {
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .glow-1 {
+      width: 460px;
+      height: 460px;
+      top: -160px;
+      inset-inline-start: -150px;
+      background: radial-gradient(circle, rgba(99, 110, 242, 0.12), transparent 70%);
+    }
+
+    .glow-2 {
+      width: 520px;
+      height: 520px;
+      top: 320px;
+      inset-inline-end: -180px;
+      background: radial-gradient(circle, rgba(24, 187, 167, 0.11), transparent 70%);
+    }
+
+    /* ==========================================================================
+       2. STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .navbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      direction: ltr;
+    }
+
+    .brand b {
+      color: var(--blue);
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6b76f7, #4e59df);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(99, 110, 242, 0.25);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Language Pill Switcher */
+    .lang-pills {
+      display: inline-flex;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      direction: ltr;
+      background: #fff;
+    }
+
+    .lang-pills button {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-pills button[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(115deg, #636ef2, #4e5be0);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(99, 110, 242, 0.26);
+    }
+
+    .btn-outline {
+      background: #f3f5fb;
+      color: var(--ink);
+      border: 1px solid #e1e6f2;
+    }
+
+    .btn-outline:hover {
+      background: #e8ecf8;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(15, 157, 88, 0.22);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    .nav-wa {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION & PHONE DIGITAL MENU MOCKUP
+       ========================================================================== */
+    .hero {
+      padding: 62px 0 74px;
+      background: linear-gradient(180deg, var(--sand) 0%, #ffffff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--blue);
+      background: #eef0ff;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-top: 18px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(100deg, #5c68f0 0%, #c43d1f 55%, #159c83 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin-top: 16px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-note i {
+      color: var(--wa);
+    }
+
+    /* Interactive Phone Mockup */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 440px;
+    }
+
+    .phone-card {
+      width: min(335px, 88%);
+      background: #fff;
+      border: 7px solid var(--navy);
+      border-radius: 34px;
+      padding: 16px;
+      box-shadow: 0 28px 65px rgba(17, 24, 39, 0.16);
+      transform: rotate(-2.5deg);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.35s ease;
+    }
+
+    .phone-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .phone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .phone-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phone-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #eef0ff;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+    }
+
+    .phone-brand b {
+      display: block;
+      font-size: 0.85rem;
+      line-height: 1.2;
+    }
+
+    .phone-brand small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .phone-banner {
+      border-radius: 16px;
+      padding: 16px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #162238, #2c435c 55%, #16796f);
+    }
+
+    .phone-banner span {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #bff5e6;
+    }
+
+    .phone-banner h3 {
+      font-size: 1.15rem;
+      margin-top: 4px;
+    }
+
+    .phone-banner p {
+      font-size: 0.76rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .menu-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+
+    .menu-line i.dots {
+      flex: 1;
+      border-bottom: 2px dotted #d3d8e4;
+      transform: translateY(2px);
+    }
+
+    .menu-line b {
+      color: var(--acc);
+      direction: ltr;
+      font-weight: 800;
+    }
+
+    .phone-qr-box {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 10px 12px;
+      gap: 10px;
+    }
+
+    .qr-svg-wrap {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      background: #fff;
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .qr-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--navy);
+    }
+
+    .phone-qr-box strong {
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    .phone-qr-box small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .float-badge {
+      position: absolute;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 35px rgba(17, 24, 39, 0.11);
+    }
+
+    .badge-top {
+      top: 24px;
+      inset-inline-end: 0;
+    }
+
+    .badge-bottom {
+      bottom: 24px;
+      inset-inline-start: 0;
+    }
+
+    .badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #e5faf3;
+      color: #129478;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .float-badge b {
+      display: block;
+      font-size: 0.8rem;
+    }
+
+    .float-badge small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       4. TRUST STRIP & SECTIONS
+       ========================================================================== */
+    .trust-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      padding: 18px 0;
+    }
+
+    .trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .trust-item i {
+      color: var(--blue);
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-soft {
+      background: var(--wash);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* ==========================================================================
+       5. SERVICES CARDS (4 CARDS)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 26px rgba(17, 24, 39, 0.04);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 42px rgba(17, 24, 39, 0.09);
+      border-color: #cfd5ff;
+    }
+
+    .art-box {
+      height: 132px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-1 { background: #fde9e2; }
+    .art-2 { background: #e2f2eb; }
+    .art-3 { background: #e8edfc; }
+    .art-4 { background: #f2eaff; }
+
+    .art-box svg {
+      height: 88%;
+      width: auto;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-num {
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--acc);
+    }
+
+    .core-tag {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      margin-top: 8px;
+      font-weight: 800;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      flex: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--blue);
+    }
+
+    html[dir="rtl"] .card-link i,
+    html[dir="rtl"] .btn-arrow i {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       6. APPROACH (4-STEP WORKFLOW) & CTA BANNER
+       ========================================================================== */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .approach-copy h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      margin-top: 12px;
+      font-weight: 800;
+    }
+
+    .approach-copy p {
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .approach-copy .btn {
+      margin-top: 24px;
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 46px 1fr 38px;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.03);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .step-item:hover {
+      border-color: #cfd5ff;
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: #eef0ff;
+      color: var(--blue);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-item h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .step-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .step-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--wash);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+    }
+
+    .cta-band {
+      background: linear-gradient(120deg, var(--navy), #1e2e4a);
+      color: #fff;
+      border-radius: 26px;
+      padding: 44px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      margin-top: 10px;
+    }
+
+    .cta-band p {
+      color: #cbd5e1;
+      margin-top: 8px;
+      max-width: 580px;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .btn-white:hover {
+      background: #f1f5f9;
+    }
+
+    /* ==========================================================================
+       7. CONTACT SECTION & WHATSAPP ORDER FORM
+       ========================================================================== */
+    .contact-section {
+      background: var(--sand);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      margin-top: 12px;
+      font-weight: 800;
+    }
+
+    .contact-info > p {
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      border-radius: 16px;
+    }
+
+    .contact-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .ico-wa {
+      background: #e5faf0;
+      color: var(--wa);
+    }
+
+    .ico-mail {
+      background: #eef0ff;
+      color: var(--blue);
+    }
+
+    .contact-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .contact-box a {
+      font-weight: 800;
+      font-size: 0.98rem;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label,
+    .services-legend {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 7px;
+      color: #1f2937;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid #dce1ec;
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: #fcfdff;
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(99, 110, 242, 0.14);
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1.5px solid #dce1ec;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .check-pill:has(input:checked) {
+      border-color: var(--blue);
+      background: #f2f4ff;
+    }
+
+    .check-pill input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      min-height: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--acc);
+    }
+
+    .form-status.ok {
+      color: var(--wa);
+    }
+
+    /* ==========================================================================
+       8. FOOTER & RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 34px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      color: #fff;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .ph-ltr {
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .approach-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+        min-height: 390px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-band {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 34px 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        inset-inline: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 18px;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 18px 30px rgba(17, 24, 39, 0.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 11px 6px;
+      }
+
+      .services-grid,
+      .form-grid-2,
+      .checks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-wa span {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-glow glow-1" aria-hidden="true"></div>
+  <div class="page-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Navigation principale">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+        <span>Taoumi <b>Digital</b></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services" data-t="navServices"></a></li>
+        <li><a href="#approach" data-t="navApproach"></a></li>
+        <li><a href="#contact" data-t="navContact"></a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-pills" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-wa nav-wa" id="waTop" target="_blank" rel="noopener noreferrer" href="#">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <span>WhatsApp</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-t="eyebrow"></span></span>
+          <h1><span data-t="h1a"></span> <span class="text-gradient" data-t="h1b"></span></h1>
+          <p class="hero-sub" data-t="heroSub"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-arrow" href="#contact">
+              <span data-t="ctaPrimary"></span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn-outline" href="#services" data-t="ctaSecondary"></a>
+          </div>
+          <div class="hero-note">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-t="heroNote"></span>
+          </div>
+        </div>
+
+        <!-- Phone Mockup & Floating Badges -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="float-badge badge-top">
+            <span class="badge-icon"><i class="fa-solid fa-qrcode"></i></span>
+            <div>
+              <b data-t="badge1Title"></b>
+              <small data-t="badge1Sub"></small>
+            </div>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-head">
+              <div class="phone-brand">
+                <span class="phone-logo"><i class="fa-solid fa-utensils"></i></span>
+                <div>
+                  <b data-t="demoName"></b>
+                  <small data-t="demoTag"></small>
+                </div>
+              </div>
+              <i class="fa-solid fa-wifi" style="color:#9ca3af;font-size:.8rem"></i>
+            </div>
+
+            <div class="phone-banner">
+              <span data-t="demoCat"></span>
+              <h3 data-t="demoTitle"></h3>
+              <p data-t="demoDesc"></p>
+            </div>
+
+            <div style="margin-top:8px">
+              <div class="menu-line"><span data-t="item1"></span><i class="dots"></i><b>15 DH</b></div>
+              <div class="menu-line"><span data-t="item2"></span><i class="dots"></i><b>12 DH</b></div>
+              <div class="menu-line"><span data-t="item3"></span><i class="dots"></i><b>45 DH</b></div>
+            </div>
+
+            <div class="phone-qr-box">
+              <div class="qr-svg-wrap" id="heroQr"></div>
+              <div>
+                <strong data-t="qrBoxTitle"></strong>
+                <small data-t="qrBoxSub"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-badge badge-bottom">
+            <span class="badge-icon" style="background:#eef0ff;color:#636ef2"><i class="fa-solid fa-globe"></i></span>
+            <div>
+              <b data-t="badge2Title"></b>
+              <small data-t="badge2Sub"></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Avantages">
+      <div class="container trust-grid">
+        <div class="trust-item"><i class="fa-solid fa-mobile-screen-button"></i><span data-t="trust1"></span></div>
+        <div class="trust-item"><i class="fa-solid fa-bolt"></i><span data-t="trust2"></span></div>
+        <div class="trust-item"><i class="fa-solid fa-handshake-angle"></i><span data-t="trust3"></span></div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section section-soft">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-t="srvEyebrow"></span></span>
+          <h2><span data-t="srvTitle1"></span> <span class="text-gradient" data-t="srvTitle2"></span></h2>
+          <p data-t="srvSub"></p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="art-box art-1" aria-hidden="true">
+              <svg viewBox="0 0 220 140">
+                <rect x="72" y="8" width="76" height="124" rx="12" fill="#fff" stroke="#111827" stroke-width="3"/>
+                <circle cx="92" cy="38" r="10" fill="#e8a27c"/><rect x="108" y="33" width="28" height="5" rx="2.5" fill="#111827"/><rect x="108" y="41" width="18" height="4" rx="2" fill="#9ca3af"/>
+                <circle cx="92" cy="68" r="10" fill="#8fc2a0"/><rect x="108" y="63" width="28" height="5" rx="2.5" fill="#111827"/><rect x="108" y="71" width="18" height="4" rx="2" fill="#9ca3af"/>
+                <circle cx="92" cy="98" r="10" fill="#e6c25a"/><rect x="108" y="93" width="28" height="5" rx="2.5" fill="#111827"/><rect x="108" y="101" width="18" height="4" rx="2" fill="#9ca3af"/>
+                <rect x="88" y="115" width="44" height="8" rx="4" fill="#c43d1f"/>
+              </svg>
+            </div>
+            <div class="card-meta"><span class="card-num">01</span><span class="core-tag" data-t="coreBadge"></span></div>
+            <h3 data-t="s1Title"></h3>
+            <p data-t="s1Desc"></p>
+            <a class="card-link" href="#contact" data-pick="0"><span data-t="learnMore"></span><i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="art-box art-2" aria-hidden="true">
+              <div style="width:94px;height:94px;background:#fff;padding:8px;border-radius:14px;border:3px solid #111827" id="cardQr"></div>
+            </div>
+            <div class="card-meta"><span class="card-num">02</span></div>
+            <h3 data-t="s2Title"></h3>
+            <p data-t="s2Desc"></p>
+            <a class="card-link" href="#contact" data-pick="1"><span data-t="learnMore"></span><i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="art-box art-3" aria-hidden="true">
+              <svg viewBox="0 0 220 140">
+                <rect x="24" y="14" width="172" height="112" rx="10" fill="#fff" stroke="#111827" stroke-width="3"/>
+                <line x1="24" y1="34" x2="196" y2="34" stroke="#111827" stroke-width="3"/>
+                <circle cx="38" cy="24" r="3.5" fill="#c43d1f"/><circle cx="49" cy="24" r="3.5" fill="#e6c25a"/><circle cx="60" cy="24" r="3.5" fill="#8fc2a0"/>
+                <rect x="36" y="44" width="148" height="28" rx="6" fill="#dbe2fc"/>
+                <rect x="36" y="80" width="44" height="34" rx="5" fill="#fde9e2"/>
+                <rect x="88" y="80" width="44" height="34" rx="5" fill="#e2f2eb"/>
+                <rect x="140" y="80" width="44" height="34" rx="5" fill="#fef3c7"/>
+              </svg>
+            </div>
+            <div class="card-meta"><span class="card-num">03</span></div>
+            <h3 data-t="s3Title"></h3>
+            <p data-t="s3Desc"></p>
+            <a class="card-link" href="#contact" data-pick="2"><span data-t="learnMore"></span><i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="art-box art-4" aria-hidden="true">
+              <svg viewBox="0 0 220 140">
+                <circle cx="110" cy="70" r="42" fill="#fff" stroke="#111827" stroke-width="3"/>
+                <path d="M94 64a18 18 0 0 1 30-8l4-4v14h-14l5-5a11 11 0 0 0-18 5z" fill="#636ef2"/>
+                <path d="M126 76a18 18 0 0 1-30 8l-4 4V74h14l-5 5a11 11 0 0 0 18-5z" fill="#18bba7"/>
+              </svg>
+            </div>
+            <div class="card-meta"><span class="card-num">04</span></div>
+            <h3 data-t="s4Title"></h3>
+            <p data-t="s4Desc"></p>
+            <a class="card-link" href="#contact" data-pick="3"><span data-t="learnMore"></span><i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach / 4-Step Process -->
+    <section id="approach" class="section">
+      <div class="container approach-grid">
+        <div class="approach-copy reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-t="appEyebrow"></span></span>
+          <h2><span data-t="appTitle1"></span> <span class="text-gradient" data-t="appTitle2"></span></h2>
+          <p data-t="appSub"></p>
+          <a class="btn btn-primary btn-arrow" href="#contact">
+            <span data-t="appBtn"></span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="steps-stack">
+          <article class="step-item reveal">
+            <span class="step-num">01</span>
+            <div><h3 data-t="st1Title"></h3><p data-t="st1Desc"></p></div>
+            <span class="step-ico"><i class="fa-solid fa-comments"></i></span>
+          </article>
+          <article class="step-item reveal">
+            <span class="step-num">02</span>
+            <div><h3 data-t="st2Title"></h3><p data-t="st2Desc"></p></div>
+            <span class="step-ico"><i class="fa-solid fa-pen-ruler"></i></span>
+          </article>
+          <article class="step-item reveal">
+            <span class="step-num">03</span>
+            <div><h3 data-t="st3Title"></h3><p data-t="st3Desc"></p></div>
+            <span class="step-ico"><i class="fa-solid fa-circle-check"></i></span>
+          </article>
+          <article class="step-item reveal">
+            <span class="step-num">04</span>
+            <div><h3 data-t="st4Title"></h3><p data-t="st4Desc"></p></div>
+            <span class="step-ico"><i class="fa-solid fa-rocket"></i></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark CTA Banner -->
+    <div class="container">
+      <section class="cta-band reveal">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#a5f3fc"><span data-t="bandEyebrow"></span></span>
+          <h2 data-t="bandTitle"></h2>
+          <p data-t="bandSub"></p>
+        </div>
+        <a class="btn btn-white btn-arrow" href="#contact">
+          <span data-t="bandBtn"></span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </section>
+    </div>
+
+    <!-- Contact & Interactive WhatsApp Order Form -->
+    <section id="contact" class="section contact-section" style="margin-top:64px">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-t="cntEyebrow"></span></span>
+          <h2><span data-t="cntTitle1"></span> <span class="text-gradient" data-t="cntTitle2"></span></h2>
+          <p data-t="cntSub"></p>
+
+          <div class="contact-box">
+            <span class="contact-ico ico-wa"><i class="fa-brands fa-whatsapp"></i></span>
+            <div>
+              <small data-t="waLabel"></small>
+              <a id="waDirect" href="https://wa.me/212731080436" target="_blank" rel="noopener noreferrer">07 31 08 04 36</a>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <span class="contact-ico ico-mail"><i class="fa-regular fa-envelope"></i></span>
+            <div>
+              <small data-t="mailLabel"></small>
+              <a href="mailto:anasstaaoumi@gmail.com">anasstaaoumi@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <form id="orderForm" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="fName" data-t="lblName"></label>
+                <input type="text" id="fName" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="fPhone" data-t="lblPhone"></label>
+                <input type="tel" id="fPhone" autocomplete="tel" placeholder="06 / 07...">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="fBiz" data-t="lblBiz"></label>
+                <input type="text" id="fBiz" required>
+              </div>
+              <div class="field">
+                <label for="fCity" data-t="lblCity"></label>
+                <input type="text" id="fCity" autocomplete="address-level2">
+              </div>
+            </div>
+
+            <span class="services-legend" data-t="lblServices"></span>
+            <div class="checks-grid">
+              <label class="check-pill"><input type="checkbox" name="srv" value="0"> <span data-t="opt0"></span></label>
+              <label class="check-pill"><input type="checkbox" name="srv" value="1"> <span data-t="opt1"></span></label>
+              <label class="check-pill"><input type="checkbox" name="srv" value="2"> <span data-t="opt2"></span></label>
+              <label class="check-pill"><input type="checkbox" name="srv" value="3"> <span data-t="opt3"></span></label>
+            </div>
+
+            <div class="field">
+              <label for="fNote" data-t="lblNote"></label>
+              <textarea id="fNote"></textarea>
+            </div>
+
+            <button class="btn btn-wa" style="width:100%;font-size:1rem;padding:14px" type="submit">
+              <i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i>
+              <span data-t="btnSubmit"></span>
+            </button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+        <span>Taoumi <b>Digital</b></span>
+      </a>
+      <div class="footer-links">
+        <a class="ph-ltr" id="waFoot" href="https://wa.me/212731080436" target="_blank" rel="noopener noreferrer">07 31 08 04 36</a>
+        <span>·</span>
+        <a href="mailto:anasstaaoumi@gmail.com">anasstaaoumi@gmail.com</a>
+      </div>
+      <p style="font-size:.82rem;color:#94a3b8">© <span id="yr">2026</span> Taoumi Digital. <span data-t="rights"></span></p>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       TAOUMI DIGITAL — MULTILINGUAL ENGINE, QR GENERATOR & WHATSAPP ROUTER
+       ========================================================================== */
+    const WA_NUMBER = "212731080436";
+
+    const COPY = {
+      ar: {
+        title: "Taoumi Digital — منيو رقمي و QR Code ومواقع المطاعم",
+        desc: "منيو رقمي بالصور والأثمنة، QR Code للمطعم، وموقع إلكتروني احترافي. عمر الاستمارة وتواصل معنا مباشرة في واتساب.",
+        navServices: "الخدمات", navApproach: "طريقة العمل", navContact: "تواصل معنا",
+        eyebrow: "حلول رقمية للمطاعم والمقاهي والمحلات",
+        h1a: "المنيو ديال مطعمك،", h1b: "فجيب كل زبون وبحضور رقمي احترافي",
+        heroSub: "منيو رقمي بالصور والأثمنة كيخدم بسلاسة فالتليفون، QR Code للطاولات، وموقع إلكتروني متكامل كيعرّف بمشروعك ويجيب ليك زبناء جداد.",
+        ctaPrimary: "بغيت عرض دابا", ctaSecondary: "اكتشف الخدمات",
+        heroNote: "متوافق مع الهاتف · سهل التصفح · مواكبة شخصية خطوة بخطوة",
+        badge1Title: "QR Code سريع", badge1Sub: "ولوج مباشر للمنيو",
+        badge2Title: "موقع متكامل", badge2Sub: "صور، خريطة وتواصل",
+        demoName: "مقهى ومطعم الياسمين", demoTag: "مثال لمنيو رقمي",
+        demoCat: "مقهى · مطعم", demoTitle: "مذاق رائع، ببساطة.", demoDesc: "اكتشف قائمة المأكولات والمشروبات",
+        item1: "قهوة كريم", item2: "عصير برتقال طبيعي", item3: "بيتزا مارغريتا",
+        qrBoxTitle: "سكاني وشوف المنيو", qrBoxSub: "كيفتح مباشرة فمتصفح الهاتف بلا تطبيق",
+        trust1: "مصمم للهاتف أولاً", trust2: "سريع وبسيط للزبون", trust3: "مواكبة وتحديث مستمر",
+        srvEyebrow: "الخدمات اللي كنقدمو", srvTitle1: "كل ما كتحتاج", srvTitle2: "باش تدوز للرقمي",
+        srvSub: "اختار خدمة وحدة أو جمعهم فباك متكامل على حساب احتياج مشروعك.",
+        coreBadge: "المنتوج الأساسي", learnMore: "اختار هاد الخدمة",
+        s1Title: "منيو رقمي", s1Desc: "صفحة أنيقة فيها الأقسام، أسماء المأكولات، الصور والأثمنة واضحة وسهلة التصفح على أي هاتف.",
+        s2Title: "QR Code مخصص", s2Desc: "كود جاهز للطباعة على الطاولات أو الكونطوار، غير كيسكانيه الزبون كيدخل مباشرة للمنيو أونلاين.",
+        s3Title: "موقع إلكتروني للمطعم", s3Desc: "موقع تعريفي فيه صور المحل، المنيو، العنوان على Google Maps، أوقات العمل وأزرار التواصل المباشر.",
+        s4Title: "التحديث والمتابعة", s4Desc: "تعديل الأثمنة، إضافة أطباق جديدة أو تبديل الصور وقت ما بغيتي بلا ما تبدل نفس الـ QR Code.",
+        appEyebrow: "طريقة العمل", appTitle1: "ببساطة من البداية", appTitle2: "حتى الإطلاق",
+        appSub: "ما كاين لا تعقيد لا مصطلحات صعيبة، كنمشي معاك خطوة بخطوة حتى يولي كلشي واجد.",
+        appBtn: "تواصل معانا دابا",
+        st1Title: "كنفهمو احتياجك", st1Desc: "كتشرح لينا طبيعة المحل ديالك والخدمات اللي محتاج.",
+        st2Title: "كنصممو الحل ديالك", st2Desc: "كنرتبو المنيو والصور والمعلومات فنسخة أولى احترافية.",
+        st3Title: "كنراجعو معاك", st3Desc: "كتشوف النتيجة على التليفون وكتأكد من الأثمنة والتفاصيل.",
+        st4Title: "كنطلقو المشروع", st4Desc: "كتستلم الرابط والـ QR Code جاهزين للاستعمال مع زبنائك.",
+        bandEyebrow: "واجد تطور مشروعك؟", bandTitle: "خلي زبنائك يشوفو المنيو والمحل ديالك بأحسن صورة.",
+        bandSub: "عمر المعلومات فدقيقة وغادي يتفتح ليك واتساب برسالة واجدة.", bandBtn: "اطلب عرضك الآن",
+        cntEyebrow: "تواصل معنا", cntTitle1: "عمّر المعلومات", cntTitle2: "وتواصل فواتساب",
+        cntSub: "اختار الخدمات اللي محتاج، وملي تكليكي على الإرسال غادي يتحل واتساب والرسالة واجدة.",
+        waLabel: "واتساب / الهاتف", mailLabel: "البريد الإلكتروني",
+        lblName: "الاسم الكامل *", lblPhone: "رقم الهاتف (اختياري)",
+        lblBiz: "سمية المطعم أو المقهى أو المحل *", lblCity: "المدينة",
+        lblServices: "الخدمات اللي محتاج *",
+        opt0: "منيو رقمي", opt1: "QR Code", opt2: "موقع إلكتروني للمطعم", opt3: "تحديث ومتابعة",
+        lblNote: "ملاحظات إضافية (اختياري)",
+        phName: "مثال: محمد العلمي", phBiz: "مثال: مطعم الأندلس", phCity: "مثال: سيدي سليمان / القنيطرة...", phNote: "كتب لينا أي تفاصيل إضافية...",
+        btnSubmit: "أرسل الطلب عبر واتساب",
+        errFields: "عافاك عمّر الاسم وسمية المطعم أو المحل.",
+        errService: "اختار خدمة وحدة على الأقل.",
+        okOpening: "كنفتحو ليك واتساب دابا…",
+        rights: "جميع الحقوق محفوظة.",
+        hello: "السلام عليكم Taoumi Digital، بغيت معلومات أكثر على خدماتكم.",
+        waMsg: (n, p, b, c, s, t) =>
+          `السلام عليكم Taoumi Digital،\nالاسم: ${n}${p ? `\nالهاتف: ${p}` : ""}\nالمشروع: ${b}${c ? `\nالمدينة: ${c}` : ""}\nالخدمات المطلوبة: ${s.join("، ")}${t ? `\nملاحظات: ${t}` : ""}`
+      },
+      fr: {
+        title: "Taoumi Digital — Menu Digital, QR Code & Sites Web",
+        desc: "Menu digital avec photos et prix, QR Code pour restaurant et site vitrine professionnel. Remplissez le formulaire et contactez-nous sur WhatsApp.",
+        navServices: "Services", navApproach: "Approche", navContact: "Contact",
+        eyebrow: "SOLUTIONS DIGITALES POUR RESTAURANTS & COMMERCES",
+        h1a: "Le menu de votre restaurant,", h1b: "dans la poche de chaque client",
+        heroSub: "Un menu digital avec photos et prix adapté au mobile, un QR Code prêt pour vos tables et un site vitrine professionnel pour valoriser votre établissement.",
+        ctaPrimary: "Demander une offre", ctaSecondary: "Voir les services",
+        heroNote: "Adapté au mobile · Simple à consulter · Accompagnement personnalisé",
+        badge1Title: "QR Code instantané", badge1Sub: "Accès direct au menu",
+        badge2Title: "Site vitrine", badge2Sub: "Photos, Maps & contact",
+        demoName: "Café & Resto Le Jardin", demoTag: "EXEMPLE DE MENU DIGITAL",
+        demoCat: "CAFÉ · RESTAURANT", demoTitle: "Du goût, tout simplement.", demoDesc: "Découvrez notre carte en ligne",
+        item1: "Café crème", item2: "Jus d’orange frais", item3: "Pizza margherita",
+        qrBoxTitle: "Scannez pour voir le menu", qrBoxSub: "Ouverture directe sur téléphone sans application",
+        trust1: "Pensé pour le mobile", trust2: "Rapide & simple", trust3: "Suivi & mises à jour",
+        srvEyebrow: "NOS SERVICES", srvTitle1: "Les bons outils pour", srvTitle2: "passer au digital",
+        srvSub: "Choisissez un service à la carte ou combinez-les selon les besoins de votre établissement.",
+        coreBadge: "Produit principal", learnMore: "Choisir ce service",
+        s1Title: "Menu digital", s1Desc: "Une page claire et élégante avec catégories, plats, photos et prix, facile à consulter sur smartphone.",
+        s2Title: "QR Code personnalisé", s2Desc: "Un code prêt à imprimer pour vos tables ou votre comptoir : un scan suffit pour ouvrir le menu en ligne.",
+        s3Title: "Site web du restaurant", s3Desc: "Une page complète avec photos du lieu, menu, adresse Google Maps, horaires et contact rapide.",
+        s4Title: "Mise à jour & suivi", s4Desc: "Modifiez vos prix, ajoutez de nouveaux plats ou changez les photos à tout moment sans refaire le QR Code.",
+        appEyebrow: "NOTRE MÉTHODE", appTitle1: "Simple du début", appTitle2: "à la mise en ligne",
+        appSub: "Pas de complication technique : nous avançons étape par étape avec vous.",
+        appBtn: "Parler de mon projet",
+        st1Title: "On échange", st1Desc: "Vous nous expliquez votre activité et les services souhaités.",
+        st2Title: "On prépare votre solution", st2Desc: "Nous structurons votre menu, vos photos et vos infos.",
+        st3Title: "On vérifie ensemble", st3Desc: "Vous validez les textes, les prix et le rendu sur mobile.",
+        st4Title: "On met en ligne", st4Desc: "Votre lien et votre QR Code sont prêts pour vos clients.",
+        bandEyebrow: "PRÊT À COMMENCER ?", bandTitle: "Donnez à votre établissement une présence digitale moderne.",
+        bandSub: "Remplissez le formulaire et WhatsApp s’ouvre avec votre message prêt.", bandBtn: "Demander un devis",
+        cntEyebrow: "CONTACT", cntTitle1: "Remplissez vos infos", cntTitle2: "et écrivez sur WhatsApp",
+        cntSub: "Cochez les services souhaités puis cliquez sur envoyer : votre message WhatsApp est préparé automatiquement.",
+        waLabel: "WhatsApp / Téléphone", mailLabel: "E-mail",
+        lblName: "Nom complet *", lblPhone: "Téléphone (facultatif)",
+        lblBiz: "Nom du restaurant ou café *", lblCity: "Ville",
+        lblServices: "Services souhaités *",
+        opt0: "Menu digital", opt1: "QR Code", opt2: "Site web du restaurant", opt3: "Mise à jour & suivi",
+        lblNote: "Notes (facultatif)",
+        phName: "Votre nom", phBiz: "Ex : Café Atlas", phCity: "Ex : Sidi Slimane, Kénitra...", phNote: "Précisez vos besoins...",
+        btnSubmit: "Envoyer via WhatsApp",
+        errFields: "Veuillez indiquer votre nom et le nom du restaurant.",
+        errService: "Veuillez sélectionner au moins un service.",
+        okOpening: "Ouverture de WhatsApp…",
+        rights: "Tous droits réservés.",
+        hello: "Bonjour Taoumi Digital, je souhaite en savoir plus sur vos services.",
+        waMsg: (n, p, b, c, s, t) =>
+          `Bonjour Taoumi Digital,\nNom : ${n}${p ? `\nTéléphone : ${p}` : ""}\nÉtablissement : ${b}${c ? `\nVille : ${c}` : ""}\nServices souhaités : ${s.join(", ")}${t ? `\nNotes : ${t}` : ""}`
+      },
+      en: {
+        title: "Taoumi Digital — Digital Menu, QR Code & Restaurant Websites",
+        desc: "A digital menu with photos and prices, custom QR Code and restaurant website. Fill in the form and message us on WhatsApp.",
+        navServices: "Services", navApproach: "Process", navContact: "Contact",
+        eyebrow: "DIGITAL SOLUTIONS FOR RESTAURANTS & CAFÉS",
+        h1a: "Your restaurant’s menu,", h1b: "in every customer’s pocket",
+        heroSub: "A mobile-friendly digital menu with photos and prices, a table-ready QR Code, and a professional website to showcase your business.",
+        ctaPrimary: "Get a quote", ctaSecondary: "Explore services",
+        heroNote: "Mobile-friendly · Easy to browse · Personal support",
+        badge1Title: "Instant QR Code", badge1Sub: "Direct access to menu",
+        badge2Title: "Business website", badge2Sub: "Photos, Maps & contact",
+        demoName: "The Garden Café", demoTag: "DIGITAL MENU PREVIEW",
+        demoCat: "CAFÉ · RESTAURANT", demoTitle: "Great taste, simply.", demoDesc: "Browse our online menu",
+        item1: "Café crème", item2: "Fresh orange juice", item3: "Margherita pizza",
+        qrBoxTitle: "Scan to view the menu", qrBoxSub: "Opens straight in the phone browser, no app needed",
+        trust1: "Built for mobile", trust2: "Fast & simple", trust3: "Ongoing updates",
+        srvEyebrow: "WHAT WE DO", srvTitle1: "The right tools to", srvTitle2: "go digital",
+        srvSub: "Pick a single service or bundle them together to fit your business.",
+        coreBadge: "Core product", learnMore: "Select this service",
+        s1Title: "Digital menu", s1Desc: "A clean page with categories, dish names, photos and prices designed for effortless phone browsing.",
+        s2Title: "Custom QR Code", s2Desc: "A print-ready code for tables or counters: customers scan it and land directly on your online menu.",
+        s3Title: "Restaurant website", s3Desc: "A complete showcase with photos, menu, Google Maps location, opening hours and quick contact.",
+        s4Title: "Updates & support", s4Desc: "Update prices, add new dishes or swap photos anytime without changing your printed QR Code.",
+        appEyebrow: "OUR PROCESS", appTitle1: "Simple from start", appTitle2: "to launch",
+        appSub: "No technical hassle—we guide you step by step until everything is live.",
+        appBtn: "Discuss my project",
+        st1Title: "We talk", st1Desc: "Tell us about your place and the services you need.",
+        st2Title: "We build it", st2Desc: "We organize your menu, photos and business info.",
+        st3Title: "We review together", st3Desc: "You check the text, prices and mobile experience.",
+        st4Title: "We go live", st4Desc: "Your link and QR Code are ready to share with customers.",
+        bandEyebrow: "READY TO START?", bandTitle: "Give your restaurant a modern digital presence.",
+        bandSub: "Fill in the form and WhatsApp opens with your message ready.", bandBtn: "Request a quote",
+        cntEyebrow: "CONTACT", cntTitle1: "Fill in your details", cntTitle2: "and chat on WhatsApp",
+        cntSub: "Select the services you need and click send—your WhatsApp message is prepared automatically.",
+        waLabel: "WhatsApp / Phone", mailLabel: "Email",
+        lblName: "Full name *", lblPhone: "Phone number (optional)",
+        lblBiz: "Restaurant or café name *", lblCity: "City",
+        lblServices: "Services needed *",
+        opt0: "Digital menu", opt1: "QR Code", opt2: "Restaurant website", opt3: "Updates & support",
+        lblNote: "Additional notes (optional)",
+        phName: "Your name", phBiz: "e.g. Atlas Café", phCity: "e.g. Casablanca, Rabat...", phNote: "Tell us more about what you need...",
+        btnSubmit: "Send via WhatsApp",
+        errFields: "Please enter your name and your restaurant’s name.",
+        errService: "Please select at least one service.",
+        okOpening: "Opening WhatsApp…",
+        rights: "All rights reserved.",
+        hello: "Hello Taoumi Digital, I’d like to know more about your services.",
+        waMsg: (n, p, b, c, s, t) =>
+          `Hello Taoumi Digital,\nName: ${n}${p ? `\nPhone: ${p}` : ""}\nBusiness: ${b}${c ? `\nCity: ${c}` : ""}\nServices needed: ${s.join(", ")}${t ? `\nNotes: ${t}` : ""}`
+      }
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+    let currentLang = "ar";
+
+    /* Generate deterministic decorative QR code SVG */
+    function buildDecorativeQr(seed) {
+      const size = 21;
+      let s = seed;
+      const rand = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+      let path = "";
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const finder = (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7);
+          let on;
+          if (finder) {
+            const fx = x < 7 ? x : x - (size - 7);
+            const fy = y < 7 ? y : y - (size - 7);
+            on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4);
+          } else {
+            on = rand() > 0.5;
+          }
+          if (on) path += `M${x} ${y}h1v1h-1z`;
+        }
+      }
+      return `<svg viewBox="-1 -1 23 23" aria-hidden="true"><path d="${path}"/></svg>`;
+    }
+
+    $("#heroQr").innerHTML = buildDecorativeQr(7);
+    $("#cardQr").innerHTML = buildDecorativeQr(21);
+
+    /* Apply active language, direction (RTL/LTR), placeholders, and WhatsApp links */
+    function setLanguage(lang) {
+      currentLang = COPY[lang] ? lang : "ar";
+      const t = COPY[currentLang];
+      try { localStorage.setItem("td_lang", currentLang); } catch (e) {}
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.title = t.title;
+      $("meta[name='description']").setAttribute("content", t.desc);
+
+      $$("[data-t]").forEach((el) => {
+        const key = el.dataset.t;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      $("#fName").placeholder = t.phName;
+      $("#fBiz").placeholder = t.phBiz;
+      $("#fCity").placeholder = t.phCity;
+      $("#fNote").placeholder = t.phNote;
+
+      $$(".lang-pills button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
+      });
+
+      const quickWa = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.hello)}`;
+      $("#waTop").href = quickWa;
+      $("#waDirect").href = quickWa;
+      $("#waFoot").href = quickWa;
+      $("#formStatus").textContent = "";
+    }
+
+    $$(".lang-pills button").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    /* Mobile Hamburger Menu Toggle */
+    const menuToggle = $("#menuToggle");
+    const navLinks = $("#navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    $$("#navLinks a").forEach((a) => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    /* Pre-select service checkbox when clicking "Select this service" on a card */
+    $$("[data-pick]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const idx = link.dataset.pick;
+        const box = $(`input[name="srv"][value="${idx}"]`);
+        if (box) box.checked = true;
+      });
+    });
+
+    /* Order Form Validation & WhatsApp Redirection */
+    $("#orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = COPY[currentLang];
+      const name = $("#fName").value.trim();
+      const phone = $("#fPhone").value.trim();
+      const biz = $("#fBiz").value.trim();
+      const city = $("#fCity").value.trim();
+      const note = $("#fNote").value.trim();
+      const picked = [...$$("input[name='srv']:checked")].map((cb) => t["opt" + cb.value]);
+      const status = $("#formStatus");
+
+      status.classList.remove("ok");
+      if (!name || !biz) {
+        status.textContent = t.errFields;
+        (!name ? $("#fName") : $("#fBiz")).focus();
+        return;
+      }
+      if (!picked.length) {
+        status.textContent = t.errService;
+        return;
+      }
+
+      status.classList.add("ok");
+      status.textContent = t.okOpening;
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.waMsg(name, phone, biz, city, picked, note))}`;
+      const win = window.open(url, "_blank");
+      if (win) win.opener = null;
+      else window.location.href = url;
+    });
+
+    /* IntersectionObserver Scroll-Reveal */
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      $$(".reveal").forEach((el) => io.observe(el));
+    } else {
+      $$(".reveal").forEach((el) => el.classList.add("in"));
+    }
+
+    /* Initialize Footer Year & Saved Language */
+    $("#yr").textContent = new Date().getFullYear();
+    let savedLang = "ar";
+    try { savedLang = localStorage.getItem("td_lang") || "ar"; } catch (e) {}
+    setLanguage(savedLang);
+  </script>
+</body>
+</html>
